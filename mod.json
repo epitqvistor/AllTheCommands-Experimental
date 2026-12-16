@@ -1,0 +1,443 @@
+{
+  "id": "all-the-commands",
+  "name": "All The Commands",
+  "description": "An in-game window that runs the chat commands (GM Commands, the server's own and other mods') from organised, searchable panels, and an Item Creator for Foulborn uniques and base items.",
+  "author": "epitqvistor",
+  "version": "2.9.0",
+  "compatibleClientVersions": [
+    "0.7.3-beta"
+  ],
+  "kind": "feature",
+  "depends": [
+    "Game"
+  ],
+  "assembly": "all-the-commands.dll",
+  "enabled": true,
+  "nativeClient": {
+    "required": false,
+    "sdkVersionRange": ">=1.6.11 <2.0.0",
+    "supportedBuilds": [
+      "3.29.3d",
+      "3.29.3c"
+    ],
+    "assembly": "all-the-commands.Client.dll",
+    "payloadDir": "client",
+    "overlays": [
+      "Metadata/UI/Mods/all-the-commands/Panel.ui",
+      "Metadata/UI/Mods/all-the-commands/PanelCompact.ui",
+      "Metadata/UI/Mods/all-the-commands/GmCommandsTab.ui",
+      "Metadata/UI/Mods/all-the-commands/GmCommandsTabCompact.ui",
+      "Metadata/UI/Mods/all-the-commands/FoulbornTab.ui",
+      "Metadata/UI/Mods/all-the-commands/FoulbornTabCompact.ui",
+      "Metadata/UI/Mods/all-the-commands/ListRow.ui",
+      "Metadata/UI/Mods/all-the-commands/ListRowSmall.ui",
+      "Metadata/UI/Mods/all-the-commands/ListRowTall.ui",
+      "Metadata/UI/Mods/all-the-commands/ListRowModifier.ui",
+      "Metadata/UI/Mods/all-the-commands/ListRowCard.ui",
+      "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+      "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds.header"
+    ],
+    "replaces": [],
+    "datPatches": [
+      "patches/all-the-commands.datpatch.json"
+    ],
+    "rawAccess": true,
+    "rawAccessJustification": "Reads and sets the text of .ui TextBoxes on 3.29.3d, where LECE's ui_textbox_get_text/set_text reject them (their vtable is the derived TextBox at image_base+0x30321C0, not +0x30321A0): reads the content wstring at +0x338 after VirtualQuery checks, and writes through the game's own set-text (interface +0x298, slot 2) only when the vtable slots match. No hooks or patches; remove once LECE accepts these text boxes.",
+    "customOpcodes": [],
+    "gealBuiltins": [],
+    "customControls": [],
+    "contentRegistries": [],
+    "serverHalf": {
+      "id": "all-the-commands",
+      "minVersion": "1.2.0",
+      "supportsGracefulFallback": true,
+      "channelName": "all-the-commands"
+    },
+    "spritePatches": [
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/Arrow",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 404,
+        "y1": 404,
+        "x2": 423,
+        "y2": 423
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/BorderBottom",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 4,
+        "y1": 452,
+        "x2": 67,
+        "y2": 463
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/BorderBottomLeft",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 362,
+        "y1": 332,
+        "x2": 409,
+        "y2": 379
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/BorderBottomRight",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 418,
+        "y1": 332,
+        "x2": 465,
+        "y2": 379
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/BorderLeft",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 140,
+        "y1": 332,
+        "x2": 151,
+        "y2": 395
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/BorderRight",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 160,
+        "y1": 332,
+        "x2": 171,
+        "y2": 395
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/BorderTop",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 432,
+        "y1": 404,
+        "x2": 495,
+        "y2": 415
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/BorderTopLeft",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 250,
+        "y1": 332,
+        "x2": 297,
+        "y2": 379
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/BorderTopRight",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 306,
+        "y1": 332,
+        "x2": 353,
+        "y2": 379
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/ButtonGem",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 376,
+        "y1": 404,
+        "x2": 395,
+        "y2": 423
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/ButtonHover",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 76,
+        "y1": 260,
+        "x2": 139,
+        "y2": 323
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/ButtonNormal",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 4,
+        "y1": 260,
+        "x2": 67,
+        "y2": 323
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/ButtonPressed",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 148,
+        "y1": 260,
+        "x2": 211,
+        "y2": 323
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/CloseHover",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 52,
+        "y1": 404,
+        "x2": 91,
+        "y2": 443
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/CloseNormal",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 4,
+        "y1": 404,
+        "x2": 43,
+        "y2": 443
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/ClosePressed",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 100,
+        "y1": 404,
+        "x2": 139,
+        "y2": 443
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/Cross",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 316,
+        "y1": 404,
+        "x2": 339,
+        "y2": 427
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/LineBrightAcross",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 386,
+        "y1": 452,
+        "x2": 449,
+        "y2": 453
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/LineBrightCorner",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 376,
+        "y1": 452,
+        "x2": 377,
+        "y2": 453
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/LineBrightDown",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 200,
+        "y1": 332,
+        "x2": 201,
+        "y2": 395
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/LineDoneAcross",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 168,
+        "y1": 472,
+        "x2": 231,
+        "y2": 473
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/LineDoneCorner",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 158,
+        "y1": 472,
+        "x2": 159,
+        "y2": 473
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/LineDoneDown",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 230,
+        "y1": 332,
+        "x2": 231,
+        "y2": 395
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/LineEdgeAcross",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 222,
+        "y1": 452,
+        "x2": 285,
+        "y2": 453
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/LineEdgeCorner",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 212,
+        "y1": 452,
+        "x2": 213,
+        "y2": 453
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/LineEdgeDown",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 180,
+        "y1": 332,
+        "x2": 181,
+        "y2": 395
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/LineFailedAcross",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 250,
+        "y1": 472,
+        "x2": 313,
+        "y2": 473
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/LineFailedCorner",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 240,
+        "y1": 472,
+        "x2": 241,
+        "y2": 473
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/LineFailedDown",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 240,
+        "y1": 332,
+        "x2": 241,
+        "y2": 395
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/LineIconAcross",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 86,
+        "y1": 472,
+        "x2": 149,
+        "y2": 473
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/LineIconCorner",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 76,
+        "y1": 472,
+        "x2": 77,
+        "y2": 473
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/LineIconDown",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 220,
+        "y1": 332,
+        "x2": 221,
+        "y2": 395
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/LineItemAcross",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 4,
+        "y1": 472,
+        "x2": 67,
+        "y2": 473
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/LineItemCorner",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 458,
+        "y1": 452,
+        "x2": 459,
+        "y2": 453
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/LineItemDown",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 210,
+        "y1": 332,
+        "x2": 211,
+        "y2": 395
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/LineStrongAcross",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 304,
+        "y1": 452,
+        "x2": 367,
+        "y2": 453
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/LineStrongCorner",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 294,
+        "y1": 452,
+        "x2": 295,
+        "y2": 453
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/LineStrongDown",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 190,
+        "y1": 332,
+        "x2": 191,
+        "y2": 395
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/Ornament",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 348,
+        "y1": 404,
+        "x2": 367,
+        "y2": 423
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/Panel",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 256,
+        "y1": 0,
+        "x2": 511,
+        "y2": 255
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/PreviewHeader",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 4,
+        "y1": 332,
+        "x2": 131,
+        "y2": 395
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/PrimaryHover",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 292,
+        "y1": 260,
+        "x2": 355,
+        "y2": 323
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/PrimaryNormal",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 220,
+        "y1": 260,
+        "x2": 283,
+        "y2": 323
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/PrimaryPressed",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 364,
+        "y1": 260,
+        "x2": 427,
+        "y2": 323
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/RowSelected",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 148,
+        "y1": 404,
+        "x2": 275,
+        "y2": 435
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/Rule",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 76,
+        "y1": 452,
+        "x2": 203,
+        "y2": 455
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/Tick",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 284,
+        "y1": 404,
+        "x2": 307,
+        "y2": 427
+      },
+      {
+        "name": "Art/2DArt/UIImages/Mods/all-the-commands/Window",
+        "texture": "Art/Textures/Interface/2D/2DArt/UIImages/Mods/all-the-commands/Ui.dds",
+        "x1": 0,
+        "y1": 0,
+        "x2": 255,
+        "y2": 255
+      }
+    ]
+  }
+}

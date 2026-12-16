@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>DualMod.AllTheCommands.Server</RootNamespace>
+    <AssemblyName>all-the-commands</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Loose .cs files compiled by LocalExile's ModHost against the live Gateway and the Game module. -->
+    <Compile Remove="AllTheCommandsLocalExileEntry.cs;FoulbornGatewayHost.cs;UniqueRollsGatewayHost.cs;VoidstonesGatewayCommand.cs;AtlasAllGatewayCommand.cs;CustomStatRowsGatewayHost.cs" />
+    <None Include="AllTheCommandsLocalExileEntry.cs;FoulbornGatewayHost.cs;UniqueRollsGatewayHost.cs;VoidstonesGatewayCommand.cs;AtlasAllGatewayCommand.cs;CustomStatRowsGatewayHost.cs" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Foulborn/foulborn-wiki.tsv" LogicalName="AllTheCommands.foulborn-wiki.tsv" />
+    <EmbeddedResource Include="Foulborn/legacy-uniques.tsv" LogicalName="AllTheCommands.legacy-uniques.tsv" />
+    <EmbeddedResource Include="Foulborn/foulborn-legacy-values.tsv" LogicalName="AllTheCommands.foulborn-legacy-values.tsv" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Shared\DualMod.AllTheCommands.Shared.csproj" />
+    <ProjectReference Include="$(LeceRoot)\src\LocalExile.Client.ServerBridge\LocalExile.Client.ServerBridge.csproj" />
+  </ItemGroup>
+</Project>

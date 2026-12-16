@@ -1,0 +1,65 @@
+# Builds the mod and runs its tests on every pull request and on pushes to main.
+# The client and server projects reference LECE (LocalExile-ClientExtender) as source, so its public repository is
+# checked out next to this one at the version the mod is developed against.
+# tools/EntryCheck is not built here: it needs a local LocalExile Gateway build, which CI does not have.
+name: build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      LECE_VERSION: 1.6.11
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+    steps:
+      - uses: actions/checkout@v4
+
+      # Waypoint's Browse panel lists the mod from mods.json, so its entry must match mod.json.
+      - name: Check mods.json matches mod.json
+        shell: pwsh
+        run: |
+          $mod = Get-Content mod.json -Raw | ConvertFrom-Json
+          $entry = (Get-Content mods.json -Raw | ConvertFrom-Json).mods | Where-Object id -eq $mod.id
+          if (-not $entry) { throw "mods.json has no entry for $($mod.id)" }
+          # Waypoint skips an entry whose path is not exactly mods/<id>.
+          if ($entry.path -ne "mods/$($mod.id)") { throw "mods.json path must be mods/$($mod.id)" }
+          foreach ($field in 'name', 'description', 'author', 'version', 'kind') {
+            if ($entry.$field -ne $mod.$field) { throw "mods.json $field '$($entry.$field)' differs from mod.json '$($mod.$field)'" }
+          }
+          if (($entry.compatibleClientVersions -join ',') -ne ($mod.compatibleClientVersions -join ',')) { throw 'mods.json compatibleClientVersions differ from mod.json' }
+          if (($entry.depends -join ',') -ne ($mod.depends -join ',')) { throw 'mods.json depends differ from mod.json' }
+
+      - name: Check out LECE ${{ env.LECE_VERSION }}
+        uses: actions/checkout@v4
+        with:
+          repository: LocalExile/LocalExile-ClientExtender
+          ref: ${{ env.LECE_VERSION }}
+          path: lece
+
+      # The SDK the mod is built with locally. LECE treats warnings as errors, so a newer SDK's new analyzer rules
+      # (CA1877 in later 10.0 SDKs) fail its build.
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.404
+
+      # Without a global.json the newest SDK on the runner is used, whatever setup-dotnet installed.
+      - name: Use that SDK
+        run: |
+          Set-Content global.json '{ "sdk": { "version": "10.0.404", "rollForward": "disable" } }'
+        shell: pwsh
+
+      - name: Build
+        run: |
+          dotnet --version
+          dotnet build AllTheCommands.slnx -c Release -p:LeceRoot="${{ github.workspace }}\lece"
+
+      - name: Test
+        run: dotnet test AllTheCommands.slnx -c Release --no-build -p:LeceRoot="${{ github.workspace }}\lece"

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "settings": {
+    "enabled": {
+      "type": "bool",
+      "default": true,
+      "label": "Enable All The Commands",
+      "description": "Off: the server refuses every request of the window (commands, values, Item Creator, unique rolls) and says so in the window."
+    },
+    "freeMode": {
+      "type": "bool",
+      "default": false,
+      "label": "Allow Item Creator free mode",
+      "description": "Lets players build Item Creator items in free mode: any modifier of the game data, any count, values far past their ranges. Off: only items the game's rules allow."
+    }
+  }
+}
