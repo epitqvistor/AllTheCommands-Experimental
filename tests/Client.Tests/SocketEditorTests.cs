@@ -122,5 +122,7 @@ public sealed class SocketEditorTests
                                       "socket_use_button", "socket_base_button", "socket_close_button", "socket_error" })
             Assert.Contains($"id = {id};", ui);
         Assert.DoesNotContain("max_length", ui);
+        // A socket is a small square: the gems a tab's main action has (NORMALSC buttons) would cover its letter.
+        Assert.DoesNotContain("id = socket_0_button_gem_left;", ui);
     }
 }

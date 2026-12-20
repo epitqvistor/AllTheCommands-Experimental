@@ -596,7 +596,7 @@ def item_tab(W, S, P, suffix):
             label('socket_caption', 10, 8, PI - 20, 30, 'Click a socket or the gap between two', SMALL, MUTED)
             x = 10
             for i in range(6):                          # SocketEditor.Most
-                button(f'socket_{i}_button', x, 46, 54, 54, '', font=NORMALSC)
+                button(f'socket_{i}_button', x, 46, 54, 54, '', font=NORMAL)   # not NORMALSC: that adds a main action's gems
                 x += 54
                 if i < 5:
                     button(f'link_{i}_button', x + 4, 59, 24, 28, '')

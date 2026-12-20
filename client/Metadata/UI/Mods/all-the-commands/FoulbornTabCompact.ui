@@ -4335,29 +4335,13 @@ begin Frame
 				border_position = inside;
 			end
 
-			begin Frame
-				id = socket_0_button_gem_left;
-				location = 14, 17;
-				size = 20, 20;
-				background = "Art/2DArt/UIImages/Mods/all-the-commands/ButtonGem", stretch;
-				mouse_enabled = false;
-			end
-
-			begin Frame
-				id = socket_0_button_gem_right;
-				location = 20, 17;
-				size = 20, 20;
-				background = "Art/2DArt/UIImages/Mods/all-the-commands/ButtonGem", stretch;
-				mouse_enabled = false;
-			end
-
 			begin Label
 				id = socket_0_label;
 				location = 0, 0;
 				size = 54, 54;
 				auto_size = false;
 				text_align = MiddleCentre;
-				font = Fonts.NormalSC;
+				font = Fonts.Normal;
 				foreground_colour = rgb( 255, 246, 238 );
 				mouse_enabled = false;
 				text = "";
@@ -4415,29 +4399,13 @@ begin Frame
 				border_position = inside;
 			end
 
-			begin Frame
-				id = socket_1_button_gem_left;
-				location = 14, 17;
-				size = 20, 20;
-				background = "Art/2DArt/UIImages/Mods/all-the-commands/ButtonGem", stretch;
-				mouse_enabled = false;
-			end
-
-			begin Frame
-				id = socket_1_button_gem_right;
-				location = 20, 17;
-				size = 20, 20;
-				background = "Art/2DArt/UIImages/Mods/all-the-commands/ButtonGem", stretch;
-				mouse_enabled = false;
-			end
-
 			begin Label
 				id = socket_1_label;
 				location = 0, 0;
 				size = 54, 54;
 				auto_size = false;
 				text_align = MiddleCentre;
-				font = Fonts.NormalSC;
+				font = Fonts.Normal;
 				foreground_colour = rgb( 255, 246, 238 );
 				mouse_enabled = false;
 				text = "";
@@ -4495,29 +4463,13 @@ begin Frame
 				border_position = inside;
 			end
 
-			begin Frame
-				id = socket_2_button_gem_left;
-				location = 14, 17;
-				size = 20, 20;
-				background = "Art/2DArt/UIImages/Mods/all-the-commands/ButtonGem", stretch;
-				mouse_enabled = false;
-			end
-
-			begin Frame
-				id = socket_2_button_gem_right;
-				location = 20, 17;
-				size = 20, 20;
-				background = "Art/2DArt/UIImages/Mods/all-the-commands/ButtonGem", stretch;
-				mouse_enabled = false;
-			end
-
 			begin Label
 				id = socket_2_label;
 				location = 0, 0;
 				size = 54, 54;
 				auto_size = false;
 				text_align = MiddleCentre;
-				font = Fonts.NormalSC;
+				font = Fonts.Normal;
 				foreground_colour = rgb( 255, 246, 238 );
 				mouse_enabled = false;
 				text = "";
@@ -4575,29 +4527,13 @@ begin Frame
 				border_position = inside;
 			end
 
-			begin Frame
-				id = socket_3_button_gem_left;
-				location = 14, 17;
-				size = 20, 20;
-				background = "Art/2DArt/UIImages/Mods/all-the-commands/ButtonGem", stretch;
-				mouse_enabled = false;
-			end
-
-			begin Frame
-				id = socket_3_button_gem_right;
-				location = 20, 17;
-				size = 20, 20;
-				background = "Art/2DArt/UIImages/Mods/all-the-commands/ButtonGem", stretch;
-				mouse_enabled = false;
-			end
-
 			begin Label
 				id = socket_3_label;
 				location = 0, 0;
 				size = 54, 54;
 				auto_size = false;
 				text_align = MiddleCentre;
-				font = Fonts.NormalSC;
+				font = Fonts.Normal;
 				foreground_colour = rgb( 255, 246, 238 );
 				mouse_enabled = false;
 				text = "";
@@ -4655,29 +4591,13 @@ begin Frame
 				border_position = inside;
 			end
 
-			begin Frame
-				id = socket_4_button_gem_left;
-				location = 14, 17;
-				size = 20, 20;
-				background = "Art/2DArt/UIImages/Mods/all-the-commands/ButtonGem", stretch;
-				mouse_enabled = false;
-			end
-
-			begin Frame
-				id = socket_4_button_gem_right;
-				location = 20, 17;
-				size = 20, 20;
-				background = "Art/2DArt/UIImages/Mods/all-the-commands/ButtonGem", stretch;
-				mouse_enabled = false;
-			end
-
 			begin Label
 				id = socket_4_label;
 				location = 0, 0;
 				size = 54, 54;
 				auto_size = false;
 				text_align = MiddleCentre;
-				font = Fonts.NormalSC;
+				font = Fonts.Normal;
 				foreground_colour = rgb( 255, 246, 238 );
 				mouse_enabled = false;
 				text = "";
@@ -4735,29 +4655,13 @@ begin Frame
 				border_position = inside;
 			end
 
-			begin Frame
-				id = socket_5_button_gem_left;
-				location = 14, 17;
-				size = 20, 20;
-				background = "Art/2DArt/UIImages/Mods/all-the-commands/ButtonGem", stretch;
-				mouse_enabled = false;
-			end
-
-			begin Frame
-				id = socket_5_button_gem_right;
-				location = 20, 17;
-				size = 20, 20;
-				background = "Art/2DArt/UIImages/Mods/all-the-commands/ButtonGem", stretch;
-				mouse_enabled = false;
-			end
-
 			begin Label
 				id = socket_5_label;
 				location = 0, 0;
 				size = 54, 54;
 				auto_size = false;
 				text_align = MiddleCentre;
-				font = Fonts.NormalSC;
+				font = Fonts.Normal;
 				foreground_colour = rgb( 255, 246, 238 );
 				mouse_enabled = false;
 				text = "";
