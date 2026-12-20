@@ -1,0 +1,91 @@
+using DualMod.AllTheCommands.Client.Foulborn;
+using Xunit;
+
+namespace AllTheCommands.Client.Tests;
+
+public sealed class SocketEditorTests
+{
+    private static SocketEditor Parse(string text)
+    {
+        Assert.True(SocketEditor.TryParse(text, out var editor, out string? error), error);
+        return editor;
+    }
+
+    [Fact]
+    public void Parse_and_format_round_trip() => Assert.Equal("RRG B A", Parse("RRG B A").Format());
+
+    [Fact]
+    public void Parse_normalises_case_and_spaces() => Assert.Equal("RRG A", Parse("  rrg   a ").Format());
+
+    [Fact]
+    public void Parse_unlinks_abyssal_sockets()
+    {
+        Assert.Equal("R A", Parse("RA").Format());
+        Assert.Equal("A A", Parse("AA").Format());
+        Assert.Equal("R A G", Parse("RAG").Format());
+    }
+
+    [Theory]
+    [InlineData("RRGGBBW", "at most 6")]
+    [InlineData("RX", "'X'")]
+    public void Parse_refuses_bad_text(string text, string inError)
+    {
+        Assert.False(SocketEditor.TryParse(text, out _, out string? error));
+        Assert.Contains(inError, error, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public void Empty_text_is_the_base_default() => Assert.Equal("", Parse("").Format());
+
+    [Fact]
+    public void Click_cycles_the_colours()
+    {
+        var editor = SocketEditor.Empty.Click(0);
+        Assert.Equal("R", editor.Format());
+        foreach (string want in new[] { "G", "B", "W", "A", "" })
+        {
+            editor = editor.Click(0);
+            Assert.Equal(want, editor.Format());
+        }
+    }
+
+    [Fact]
+    public void Click_past_the_next_socket_is_ignored() => Assert.Equal("", SocketEditor.Empty.Click(2).Format());
+
+    [Fact]
+    public void Emptying_a_socket_empties_the_ones_after_it()
+    {
+        // Socket 1: G, B, W, A, then empty, which drops socket 2 too.
+        var editor = Parse("RR A").Click(1).Click(1).Click(1).Click(1).Click(1);
+        Assert.Equal("R", editor.Format());
+    }
+
+    [Fact]
+    public void Click_on_delve_empties_it() => Assert.Equal("R", Parse("R D").Click(1).Format());
+
+    [Fact]
+    public void A_socket_turning_abyssal_drops_its_links()
+    {
+        var editor = Parse("RWB").Click(1);
+        Assert.Equal("R A B", editor.Format());
+        Assert.False(editor.CanLink(0));
+        Assert.False(editor.CanLink(1));
+    }
+
+    [Fact]
+    public void Links_toggle_between_ordinary_sockets()
+    {
+        var editor = Parse("R G");
+        Assert.True(editor.CanLink(0));
+        Assert.Equal("RG", editor.ToggleLink(0).Format());
+        Assert.Equal("R G", editor.ToggleLink(0).ToggleLink(0).Format());
+        Assert.False(editor.CanLink(1));
+        Assert.Equal("R G", editor.ToggleLink(1).Format());
+    }
+
+    [Fact]
+    public void A_new_socket_starts_unlinked() => Assert.Equal("RG R", Parse("RG").Click(2).Format());
+
+    [Fact]
+    public void No_seventh_socket() => Assert.Equal("RRRRRR", Parse("RRRRRR").Click(6).Format());
+}
