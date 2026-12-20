@@ -133,9 +133,9 @@ public sealed class SocketPicker : IDisposable
     /// between two sockets that can be linked a button showing - while they are.</summary>
     private void ShowEditor()
     {
-        string layout = _editor.Format();
-        UiBits.Set(_buttonCaption, layout.Length == 0 ? "Sockets: base" : $"Sockets: {layout}", ButtonWidth, TextFit.SmallCaps,
-            Theme.Text);
+        // The draft's own text: a hand-made code the editor cannot show as the server reads it is shown as written.
+        string text = SocketEditor.Caption(_shown, out bool exact);
+        UiBits.Set(_buttonCaption, text, ButtonWidth, TextFit.SmallCaps, exact ? Theme.Text : Theme.Warning);
         int count = _editor.Colours.Count;
         for (int i = 0; i < SocketEditor.Most; i++)
         {

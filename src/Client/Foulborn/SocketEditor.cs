@@ -36,14 +36,15 @@ public sealed class SocketEditor
     public bool CanLink(int edge) =>
         edge >= 0 && edge + 1 < _colours.Length && _colours[edge] != 'A' && _colours[edge + 1] != 'A';
 
-    /// <summary>Reads a layout; case and spacing do not matter, and links touching an abyssal socket are dropped.</summary>
+    /// <summary>Reads a layout; case, spacing and hyphens (the server drops them too) do not matter, and links touching
+    /// an abyssal socket are dropped.</summary>
     public static bool TryParse(string? text, out SocketEditor editor, out string? error)
     {
         editor = Empty;
         error = null;
         var colours = new List<char>();
         var links = new List<bool>();
-        foreach (string word in (text ?? "").ToUpperInvariant().Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))
+        foreach (string word in Normalise(text).Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))
         {
             for (int i = 0; i < word.Length; i++)
             {
@@ -65,6 +66,23 @@ public sealed class SocketEditor
         editor = new SocketEditor([.. colours], [.. links]).WithoutAbyssalLinks();
         return true;
     }
+
+    /// <summary>What the sockets button says for a draft's layout. <paramref name="exact"/> is false when the editor cannot
+    /// show it as the server reads it (more than six sockets, an unknown letter, a link to an abyssal socket, all only
+    /// from a hand-made code): the text is then shown as written, never as the base's own sockets.</summary>
+    public static string Caption(string? layout, out bool exact)
+    {
+        exact = true;
+        if (string.IsNullOrWhiteSpace(layout)) return "Sockets: base";
+        if (TryParse(layout, out var editor, out _)
+            && editor.Format() == string.Join(' ', Normalise(layout).Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)))
+            return $"Sockets: {editor.Format()}";
+        exact = false;
+        return $"Sockets: {layout.Trim()}";
+    }
+
+    /// <summary>Upper case, without hyphens, as the server's ParseSockets reads it.</summary>
+    private static string Normalise(string? text) => (text ?? "").ToUpperInvariant().Replace("-", "", StringComparison.Ordinal);
 
     /// <summary>The layout as text; "" for none (the base's own sockets).</summary>
     public string Format()

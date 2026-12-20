@@ -90,6 +90,26 @@ public sealed class SocketEditorTests
     [Fact]
     public void No_seventh_socket() => Assert.Equal("RRRRRR", Parse("RRRRRR").Click(6).Format());
 
+    [Fact]
+    public void Parse_accepts_hyphens_as_the_server_does()
+    {
+        Assert.Equal("RGB", Parse("R-G-B").Format());
+        Assert.Equal("RG B", Parse("r-g b").Format());
+    }
+
+    [Theory]
+    [InlineData("", "Sockets: base", true)]
+    [InlineData("rrg  a", "Sockets: RRG A", true)]
+    [InlineData("R-G-B", "Sockets: RGB", true)]
+    [InlineData("RRGGBBW", "Sockets: RRGGBBW", false)]   // the server refuses it: shown as written, not as base
+    [InlineData("R-X", "Sockets: R-X", false)]
+    [InlineData("RA", "Sockets: RA", false)]             // the server links R to A: shown as written
+    public void Caption_shows_what_the_draft_holds(string layout, string caption, bool exact)
+    {
+        Assert.Equal(caption, SocketEditor.Caption(layout, out bool isExact));
+        Assert.Equal(exact, isExact);
+    }
+
     private static string Repo([CallerFilePath] string here = "") => Path.Combine(Path.GetDirectoryName(here)!, "..", "..");
 
     [Theory]
