@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using DualMod.AllTheCommands.Client.Foulborn;
 using Xunit;
 
@@ -88,4 +89,18 @@ public sealed class SocketEditorTests
 
     [Fact]
     public void No_seventh_socket() => Assert.Equal("RRRRRR", Parse("RRRRRR").Click(6).Format());
+
+    private static string Repo([CallerFilePath] string here = "") => Path.Combine(Path.GetDirectoryName(here)!, "..", "..");
+
+    [Theory]
+    [InlineData("FoulbornTab.ui")]
+    [InlineData("FoulbornTabCompact.ui")]
+    public void The_layout_has_the_socket_popup(string file)
+    {
+        string ui = File.ReadAllText(Path.Combine(Repo(), "client", "Metadata", "UI", "Mods", "all-the-commands", file));
+        foreach (string id in new[] { "sockets_button", "socket_popup", "socket_5_button", "link_4_button", "socket_text_box",
+                                      "socket_use_button", "socket_base_button", "socket_close_button", "socket_error" })
+            Assert.Contains($"id = {id};", ui);
+        Assert.DoesNotContain("max_length", ui);
+    }
 }
